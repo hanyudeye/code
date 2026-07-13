@@ -93,7 +93,7 @@ body {
 }
 
 /* 花朵摇曳动画 */
-.g ellipse {
+.desk circle {
     animation: flowerSway 2s ease-in-out infinite;
     transform-origin: center bottom;
 }

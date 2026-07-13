@@ -112,7 +112,7 @@ function showArticleDetail(articleId) {
             </div>
         </div>
         <div class="content">
-            ${currentArticle.content}
+            ${currentArticle.content.split('\n').map(p => `<p>${p}</p>`).join('')}
         </div>
     `;
     
