@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风景博客</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="landscape-container">
+        <!-- SVG风景将在这里绘制 -->
+        <svg id="landscape" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <!-- 天空区域 -->
+            <defs>
+                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#B0E0E6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1200" height="160" fill="url(#skyGradient)" />
+            
+            <!-- 云朵 -->
+            <g class="clouds">
+                <ellipse cx="200" cy="80" rx="60" ry="30" fill="white" opacity="0.9" />
+                <ellipse cx="250" cy="70" rx="50" ry="25" fill="white" opacity="0.9" />
+                <ellipse cx="180" cy="90" rx="40" ry="20" fill="white" opacity="0.9" />
+                
+                <ellipse cx="800" cy="100" rx="70" ry="35" fill="white" opacity="0.8" />
+                <ellipse cx="860" cy="90" rx="55" ry="28" fill="white" opacity="0.8" />
+                <ellipse cx="770" cy="110" rx="45" ry="22" fill="white" opacity="0.8" />
+                
+                <ellipse cx="1000" cy="60" rx="50" ry="25" fill="white" opacity="0.7" />
+                <ellipse cx="1040" cy="50" rx="40" ry="20" fill="white" opacity="0.7" />
+            </g>
+            
+            <!-- 远山 -->
+            <path d="M0,250 Q200,180 400,220 Q600,160 800,200 Q1000,150 1200,190 L1200,320 L0,320 Z" 
+                  fill="#708090" opacity="0.6" />
+            
+            <!-- 树林 -->
+            <g class="trees">
+                <!-- 左侧树林 -->
+                <path d="M50,320 L80,250 L110,320 Z" fill="#228B22" />
+                <path d="M100,320 L130,240 L160,320 Z" fill="#228B22" />
+                <path d="M150,320 L180,260 L210,320 Z" fill="#228B22" />
+                <path d="M200,320 L230,230 L260,320 Z" fill="#228B22" />
+                <path d="M250,320 L280,250 L310,320 Z" fill="#228B22" />
+                
+                <!-- 右侧树林 -->
+                <path d="M850,320 L880,240 L910,320 Z" fill="#228B22" />
+                <path d="M900,320 L930,260 L960,320 Z" fill="#228B22" />
+                <path d="M950,320 L980,230 L1010,320 Z" fill="#228B22" />
+                <path d="M1000,320 L1030,250 L1060,320 Z" fill="#228B22" />
+                <path d="M1050,320 L1080,240 L1110,320 Z" fill="#228B22" />
+            </g>
+            
+            <!-- 江面 -->
+            <rect x="0" y="320" width="1200" height="120" fill="#1E90FF" opacity="0.8" />
+            
+            <!-- 江面波纹 -->
+            <g class="waves">
+                <path d="M0,350 Q30,340 60,350 Q90,360 120,350" stroke="#ADD8E6" stroke-width="2" fill="none" />
+                <path d="M200,360 Q230,350 260,360 Q290,370 320,360" stroke="#ADD8E6" stroke-width="2" fill="none" />
+                <path d="M400,345 Q430,335 460,345 Q490,355 520,345" stroke="#ADD8E6" stroke-width="2" fill="none" />
+                <path d="M600,355 Q630,345 660,355 Q690,365 720,355" stroke="#ADD8E6" stroke-width="2" fill="none" />
+                <path d="M800,340 Q830,330 860,340 Q890,350 920,340" stroke="#ADD8E6" stroke-width="2" fill="none" />
+                <path d="M1000,350 Q1030,340 1060,350 Q1090,360 1120,350" stroke="#ADD8E6" stroke-width="2" fill="none" />
+            </g>
+            
+            <!-- 船只 -->
+            <g class="boats">
+                <g class="boat1">
+                    <rect x="300" y="360" width="40" height="15" fill="#8B4513" />
+                    <polygon points="320,360 330,345 340,360" fill="#2F4F4F" />
+                </g>
+                <g class="boat2">
+                    <rect x="700" y="370" width="35" height="12" fill="#2F4F4F" />
+                    <polygon points="717,370 725,358 733,370" fill="#8B4513" />
+                </g>
+            </g>
+            
+            <!-- 道路 -->
+            <path d="M0,480 Q300,460 600,480 Q900,500 1200,480 L1200,520 Q900,540 600,520 Q300,500 0,520 Z" 
+                  fill="#696969" />
+            
+            <!-- 道路标线 -->
+            <g class="road-lines">
+                <line x1="100" y1="500" x2="150" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="250" y1="500" x2="300" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="400" y1="500" x2="450" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="550" y1="500" x2="600" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="700" y1="500" x2="750" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="850" y1="500" x2="900" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+                <line x1="1000" y1="500" x2="1050" y2="500" stroke="white" stroke-width="3" stroke-dasharray="10,5" />
+            </g>
+            
+            <!-- 车辆 -->
+            <g class="cars">
+                <g class="car1">
+                    <rect x="150" y="490" width="30" height="15" fill="#FF4500" />
+                    <rect x="155" y="485" width="20" height="8" fill="#FF4500" />
+                    <circle cx="158" cy="505" r="5" fill="#333" />
+                    <circle cx="172" cy="505" r="5" fill="#333" />
+                </g>
+                <g class="car2">
+                    <rect x="500" y="495" width="35" height="18" fill="#32CD32" />
+                    <rect x="505" y="488" width="25" height="10" fill="#32CD32" />
+                    <circle cx="510" cy="513" r="6" fill="#333" />
+                    <circle cx="525" cy="513" r="6" fill="#333" />
+                </g>
+                <g class="car3">
+                    <rect x="900" y="488" width="28" height="14" fill="#FFD700" />
+                    <rect x="905" y="483" width="18" height="7" fill="#FFD700" />
+                    <circle cx="908" cy="502" r="4" fill="#333" />
+                    <circle cx="920" cy="502" r="4" fill="#333" />
+                </g>
+            </g>
+            
+            <!-- 窗户区域 -->
+            <g class="window">
+                <!-- 窗框 -->
+                <rect x="250" y="550" width="700" height="200" fill="#8B4513" />
+                <rect x="260" y="560" width="680" height="180" fill="#A9A9A9" />
+                
+                <!-- 玻璃 -->
+                <rect x="270" y="570" width="660" height="160" fill="rgba(255, 255, 255, 0.3)" />
+                
+                <!-- 窗户分隔 -->
+                <line x1="600" y1="570" x2="600" y2="730" stroke="#8B4513" stroke-width="5" />
+                <line x1="270" y1="650" x2="930" y2="650" stroke="#8B4513" stroke-width="5" />
+                
+                <!-- 玻璃反光 -->
+                <path d="M300,580 L350,620 L300,660" stroke="white" stroke-width="2" fill="none" opacity="0.5" />
+                <path d="M650,590 L700,630 L650,670" stroke="white" stroke-width="2" fill="none" opacity="0.5" />
+            </g>
+            
+            <!-- 桌子 -->
+            <g class="desk">
+                <rect x="300" y="750" width="600" height="50" fill="#4A4A4A" />
+                <rect x="310" y="740" width="580" height="15" fill="#5A5A5A" />
+                
+                <!-- 花盆 -->
+                <rect x="350" y="710" width="40" height="30" fill="#D2691E" />
+                <ellipse cx="370" cy="710" rx="25" ry="8" fill="#D2691E" />
+                
+                <!-- 花朵 -->
+                <circle cx="365" cy="695" r="8" fill="#FF69B4" />
+                <circle cx="375" cy="690" r="6" fill="#FFD700" />
+                <circle cx="360" cy="688" r="7" fill="#FF6347" />
+                <ellipse cx="370" cy="700" rx="15" ry="5" fill="#90EE90" />
+                
+                <!-- 书本 -->
+                <rect class="book" x="500" y="715" width="60" height="25" fill="#4169E1" />
+                <rect x="505" y="718" width="50" height="2" fill="white" />
+                <rect x="505" y="722" width="50" height="2" fill="white" />
+                <rect x="505" y="726" width="50" height="2" fill="white" />
+                
+                <!-- 笔记本电脑 -->
+                <rect class="laptop" x="700" y="700" width="80" height="5" fill="#333" />
+                <rect x="710" y="650" width="60" height="50" fill="#333" />
+                <rect x="715" y="655" width="50" height="40" fill="#1E90FF" />
+            </g>
+        </svg>
+        
+        <!-- 文章列表弹窗 -->
+        <div id="article-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>文章列表</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="生活">生活</button>
+                    <button class="filter-btn" data-filter="技术">技术</button>
+                    <button class="filter-btn" data-filter="随笔">随笔</button>
+                </div>
+                <div id="article-list" class="article-list">
+                    <!-- 文章卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 文章详情弹窗 -->
+        <div id="article-detail" class="modal hidden">
+            <div class="modal-content detail-content">
+                <span class="close">&times;</span>
+                <button id="back-btn" class="back-btn">← 返回列表</button>
+                <div id="article-detail-content">
+                    <!-- 文章详情将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
